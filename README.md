@@ -1,7 +1,7 @@
-# Butterfly moment Chain Reaction 1.0
+# Butterfly moment The Unexpected Alliance 1.0
 
-**Chain Reaction** staat in deze speelversie aan.
-Een juiste schatting bij Higher or Lower of een geslaagde groepsvoorspelling bij een dilemma. De uitslag van de eerste minigame kan één vervolg openen.
+**The Unexpected Alliance** staat in deze speelversie aan.
+Een bevestigd duo bij Ken je vrienden? of twee spelers uit een gespeeld duel. Die echte combinatie krijgt de vervolgopdracht.
 
 Deze versie deelt de bestaande spelrondes, score en regels voor overslaan met de gezamenlijke speelversie.
 [Gezamenlijke speelversie](https://github.com/joppefeijer07-debug/project-joppe-/tree/butterfly-momenten-1.0)
