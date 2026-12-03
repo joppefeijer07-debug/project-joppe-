@@ -1,8 +1,8 @@
-# Vraagstelling Gelijktijdige keuze 1.0
+# Vraagstelling Voorspelling 1.0
 
-**Everybody Plays** staat in deze versie standaard aan bij passende kaarten.
+**Predict the Player** staat in deze versie standaard aan bij passende kaarten.
 
-Op geschikte kaarten uit Crew Vote, Higher or Lower en Dilemma’s kiest of wijst de groep bij hetzelfde sein. De speler met de telefoon rondt de keuze af.
+Bij Dilemma’s, Ken je vrienden? en Higher or Lower doet de groep één voorspelling. De betreffende speler geeft daarna het eigen antwoord of bevestigt de uitkomst.
 
 De frequentie volgt **Extra groepsmomenten** in de spelinstellingen. De spelversie opent vanuit Party Lobby met het rad van Cinematic Reveal.
 
