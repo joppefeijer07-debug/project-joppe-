@@ -1,8 +1,8 @@
-# Vraagstelling Groepsuitdaging 1.0
+# Vraagstelling Adaptief per kaart 1.0
 
-**Crew Challenges** staat in deze versie standaard aan bij passende kaarten.
+**Adaptive Group Engagement** staat in deze versie standaard aan bij passende kaarten.
 
-Een geschikte afgehandelde kaart kan uitmonden in een korte gezamenlijke vervolgactie. Dit werkt onder meer bij kenniskaarten, Higher or Lower, Creatief en Ken je vrienden?
+Het spel kiest per geschikte kaart een groepsvorm, zoals samen kiezen, voorspellen, rollen verdelen of een gezamenlijke vervolgactie. Bevestigde handelingen, recente duo’s en de spelmodus helpen de vorm en rollen afwisselen.
 
 De frequentie volgt **Extra groepsmomenten** in de spelinstellingen. De spelversie opent vanuit Party Lobby met het rad van Cinematic Reveal.
 
