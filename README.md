@@ -1,8 +1,8 @@
-# Vraagstelling Voorspelling 1.0
+# Vraagstelling Rolopdracht 1.0
 
-**Predict the Player** staat in deze versie standaard aan bij passende kaarten.
+**Dynamic Roles** staat in deze versie standaard aan bij passende kaarten.
 
-Bij Dilemma’s, Ken je vrienden? en Higher or Lower doet de groep één voorspelling. De betreffende speler geeft daarna het eigen antwoord of bevestigt de uitkomst.
+Bij Creatief en Ken je vrienden? doet een tweede speler inhoudelijk mee. Die speler kan bijvoorbeeld beoordelen of een voorspelling bevestigen. Bevestigde rolbeurten tellen mee voor de volgende verdeling.
 
 De frequentie volgt **Extra groepsmomenten** in de spelinstellingen. De spelversie opent vanuit Party Lobby met het rad van Cinematic Reveal.
 
