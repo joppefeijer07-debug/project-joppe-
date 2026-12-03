@@ -1,7 +1,7 @@
-# Butterfly moment The Hidden Consequence 1.0
+# Butterfly moment The Butterfly Engine 1.0
 
-**The Hidden Consequence** staat in deze speelversie aan.
-Een vooraf gemarkeerde schatting of dilemmakeuze kan na drie tot vijf gewone beurten terugkomen. De vlinder onthult welke keuze het was.
+**The Butterfly Engine** staat in deze speelversie aan.
+Een beoordeelde kennisvraag, een bevestigde afronding of de uitslag van een ander Butterfly-moment. Chill, Chaos en Deep Talk sturen de vervolgopdracht.
 
 Deze versie deelt de bestaande spelrondes, score en regels voor overslaan met de gezamenlijke speelversie.
 [Gezamenlijke speelversie](https://github.com/joppefeijer07-debug/project-joppe-/tree/butterfly-momenten-1.0)
