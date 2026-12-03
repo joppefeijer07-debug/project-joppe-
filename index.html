@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>Nightshift Butterfly · Vraagstelling Adaptief per kaart 1.0</title>
+<title>Nightshift Butterfly · Butterfly moment The Callback 1.0</title>
 <style>
 html,body{margin:0;height:100%;background:#171044;color:white;font:16px system-ui}
 p{padding:24px}iframe{display:block;width:100%;height:100%;border:0}
@@ -21,7 +21,7 @@ async function openPreview() {
   try {
     const raw = Uint8Array.from(atob(secret.replace(/-/g, '+').replace(/_/g, '/') + '='), c => c.charCodeAt(0));
     const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']);
-    const response = await fetch('./game.enc?v=d03f2302820a6bdc', {referrerPolicy:'no-referrer',cache:'no-store'});
+    const response = await fetch('./game.enc?v=810fc9ea74710311', {referrerPolicy:'no-referrer',cache:'no-store'});
     if (!response.ok) throw new Error('Preview unavailable');
     const bytes = new Uint8Array(await response.arrayBuffer());
     const decrypted = await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
