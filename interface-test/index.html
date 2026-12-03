@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Drink &amp; Smoke · Interfacepreview</title>
+  <style>
+    html { color-scheme: dark; }
+    body { margin: 0; background: #191523; color: #fff3e0; font: 16px/1.5 system-ui,sans-serif; }
+    main { width: min(calc(100% - 32px),530px); margin: 8vh auto; }
+    h1 { margin: 0 0 .4em; font-size: clamp(29px,7vw,46px); line-height: 1.05; }
+    p { margin: 0; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Drink &amp; Smoke</h1>
+    <p id="status" role="status">Open de volledige afgeschermde speellink in je browser.</p>
+  </main>
+  <script>
+    let opening=false;
+    async function openPreview(){
+      if(opening)return;
+      const status=document.getElementById('status');
+      const accessKey='drink-smoke-interface-toegang-1';
+      const supplied=location.hash.slice(1);
+      const valid=value=>/^[A-Za-z0-9_-]{43}$/.test(value);
+      let access=valid(supplied)?supplied:'';
+      if(!access){try{access=sessionStorage.getItem(accessKey)||''}catch{}}
+      if(!valid(access))return;
+
+      opening=true;
+      status.textContent='Even wachten, het spel wordt geladen…';
+      try{
+        const raw=Uint8Array.from(atob(access.replace(/-/g,'+').replace(/_/g,'/')+'='),letter=>letter.charCodeAt(0));
+        const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+        const response=await fetch('./game.enc?v=d6a59eef0a00c487',{referrerPolicy:'no-referrer'});
+        if(!response.ok)throw new Error('Preview unavailable');
+        const bytes=new Uint8Array(await response.arrayBuffer());
+        const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+        const html=new TextDecoder().decode(clear);
+        try{sessionStorage.setItem(accessKey,access)}catch{}
+        if(valid(supplied))history.replaceState(null,'',location.pathname+location.search);
+
+        document.open();
+        document.write(html);
+        document.close();
+      }catch{
+        status.textContent='De preview kon niet worden geladen. Open de volledige speellink opnieuw in je browser.';
+      }finally{
+        opening=false;
+      }
+    }
+    window.addEventListener('hashchange',openPreview);
+    openPreview();
+  </script>
+</body>
+</html>
