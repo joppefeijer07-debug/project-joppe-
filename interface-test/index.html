@@ -56,7 +56,7 @@
       try{
         const raw=Uint8Array.from(atob(access.replace(/-/g,'+').replace(/_/g,'/')+'='),letter=>letter.charCodeAt(0));
         const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-        const response=await fetch('./game.enc?v=c3c6255ae332f5bf',{referrerPolicy:'no-referrer'});
+        const response=await fetch('./game.enc?v=e7f3bf4a3cb69e40',{referrerPolicy:'no-referrer'});
         if(!response.ok)throw new Error('Preview unavailable');
         const bytes=new Uint8Array(await response.arrayBuffer());
         const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
