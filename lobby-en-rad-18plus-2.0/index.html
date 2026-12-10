@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Drink &amp; Smoke · Interfacepreview</title>
+  <style>
+    html { color-scheme: dark; }
+    body { margin: 0; background: #191523; color: #fff3e0; font: 16px/1.5 system-ui,sans-serif; }
+    main { width: min(calc(100% - 32px),530px); margin: 8vh auto; }
+    h1 { margin: 0 0 .4em; font-size: clamp(29px,7vw,46px); line-height: 1.05; }
+    p { margin: 0; }
+    form { margin-top: 24px; display: grid; gap: 8px; }
+    form[hidden] { display: none; }
+    input, button { font: inherit; padding: 12px; min-height: 44px; box-sizing: border-box; }
+    input { width: 100%; }
+    button { font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Drink &amp; Smoke</h1>
+    <p id="status" role="status">Open de volledige afgeschermde speellink in je browser.</p>
+    <form id="unlock">
+      <label for="access">Volledige speellink</label>
+      <input id="access" type="password" autocomplete="off" spellcheck="false" required>
+      <button type="submit">Open het spel</button>
+    </form>
+  </main>
+  <script>
+    let opening=false;
+    const form=document.getElementById('unlock');
+    const field=document.getElementById('access');
+    const accessKey='drink-smoke-interface-toegang-1';
+    const valid=value=>/^[A-Za-z0-9_-]{43}$/.test(value);
+    function accessFrom(value){
+      if(valid(value))return value;
+      try{
+        const fragment=new URL(value).hash.slice(1);
+        return valid(fragment)?fragment:'';
+      }catch{return ''}
+    }
+    async function openPreview(manual=''){
+      if(opening)return;
+      const status=document.getElementById('status');
+      const supplied=location.hash.slice(1);
+      let access=manual||accessFrom(supplied);
+      if(!access){try{access=sessionStorage.getItem(accessKey)||''}catch{}}
+      if(!valid(access))return;
+
+      opening=true;
+      form.hidden=true;
+      status.textContent='Even wachten, het spel wordt geladen…';
+      try{
+        const raw=Uint8Array.from(atob(access.replace(/-/g,'+').replace(/_/g,'/')+'='),letter=>letter.charCodeAt(0));
+        const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+        const response=await fetch('./game.enc?v=c3c6255ae332f5bf',{referrerPolicy:'no-referrer'});
+        if(!response.ok)throw new Error('Preview unavailable');
+        const bytes=new Uint8Array(await response.arrayBuffer());
+        const clear=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},key,bytes.slice(12));
+        const html=new TextDecoder().decode(clear);
+        try{sessionStorage.setItem(accessKey,access)}catch{}
+        if(location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch{}}
+
+        document.open();
+        document.write(html);
+        document.close();
+      }catch{
+        try{sessionStorage.removeItem(accessKey)}catch{}
+        form.hidden=false;
+        status.textContent='De preview kon niet worden geladen. Plak de volledige speellink en probeer opnieuw.';
+      }finally{
+        opening=false;
+      }
+    }
+    form.onsubmit=event=>{
+      event.preventDefault();
+      const access=accessFrom(field.value.trim());
+      field.value='';
+      if(access)openPreview(access);
+      else document.getElementById('status').textContent='Plak de volledige speellink, inclusief het deel na het hekje.';
+    };
+    window.addEventListener('hashchange',()=>openPreview());
+    openPreview();
+  </script>
+</body>
+</html>
